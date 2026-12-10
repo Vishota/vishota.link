@@ -4,8 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>vishota.com — The Living Internet Stronghold</title>
-  <meta name="description" content="vishota.com — The Living Internet Stronghold.">
+  <meta name="description" content="A platform for any interesting project, not just programming. No recommendations feed, no AI pretending to be people.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" sizes="32x32" href="https://vishota.com/favicon-32x32.png">
+  <link rel="alternate" hreflang="en" href="https://vishota.link/?lang=en">
+  <link rel="alternate" hreflang="ru" href="https://vishota.link/?lang=ru">
+  <link rel="alternate" hreflang="x-default" href="https://vishota.link/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="vishota.com — The Living Internet Stronghold">
+  <meta property="og:description" content="A platform for any interesting project, not just programming. No recommendations feed, no AI pretending to be people.">
+  <meta property="og:image" content="https://vishota.com/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/fixedsys-excelsior.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Fonts, colors and metrics are the ones used on vishota.com */
@@ -82,7 +93,8 @@
     }
 
     .window-foot {
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
       padding: 14px 24px;
       border-top: 2px solid var(--text);
     }
@@ -138,16 +150,21 @@
       display: inline-block;
       color: var(--text);
       text-decoration: none;
-      transition: transform .12s;
     }
 
     /* bigger hit area, as on vishota.com */
     .menu a::after { content: ""; position: absolute; inset: -5px 0 }
 
-    .menu a:hover { background: none; transform: scale(1.04) }
-    .menu a:active { transform: scale(.98) }
+    .menu a:hover { background: none; color: var(--accent) }
 
     .menu .sep { margin: 0 8px }
+
+    .menu.lang { margin-top: 0 }
+
+    /* the whole height of the footer bar, so the short labels are easy to hit */
+    .lang a::after { inset: -14px -8px }
+
+    .lang a[aria-current] { color: var(--accent) }
 
     .btn {
       display: inline-flex;
@@ -167,7 +184,7 @@
     .btn:active { transform: scale(.98) }
 
     @media (prefers-reduced-motion: reduce) {
-      .btn, .menu a { transition-duration: .01ms }
+      .btn { transition-duration: .01ms }
     }
   </style>
 </head>
@@ -199,8 +216,79 @@
     </div>
 
     <footer class="window-foot">
-      <a class="btn" href="https://vishota.com/">go to vishota.com</a>
+      <nav class="menu lang" aria-label="Language">
+        <a href="?lang=ru" hreflang="ru">RU</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="?lang=en" hreflang="en" aria-current="true">EN</a>
+      </nav>
+      <a class="btn" href="https://vishota.com/">Visit</a>
     </footer>
   </main>
+
+  <!-- Russian copy of the window; the script below swaps it in when the language is Russian.
+       Keep the shared parts (header, language switch) in sync with the English copy above. -->
+  <template id="ru" lang="ru" data-description="Платформа для любого интересного проекта, а не только для программирования. Без ленты рекомендаций и ИИ, притворяющегося людьми.">
+    <header class="window-head">
+      <h1 class="brand">
+        <a href="https://vishota.com/">
+          <span class="arrow" aria-hidden="true">&gt;</span>
+          <span class="name">vishota.com<small>The Living Internet Stronghold</small></span>
+        </a>
+      </h1>
+    </header>
+
+    <div class="window-body">
+      <p>Всё больше общения в интернете, которое выглядит как разговор людей с вами, — <a href="https://ru.wikipedia.org/wiki/Теория_мёртвого_интернета">на самом деле ИИ</a>: он пишет комментарии и имитирует дискуссии в огромных масштабах. Я вижу в этом вред для человека, и эта платформа будет местом, где вы от него в безопасности.</p>
+      <p>Здесь нет ленты рекомендаций.</p>
+      <p>Здесь не только о программировании, но и о любом интересном проекте. О наших ключевых ценностях можно прочитать <a href="https://vishota.com/posts/about-vishota-com-the-most-important-post-is-here-10b570b8">здесь</a>.</p>
+      <p>Можно просто <a href="https://vishota.com/">читать</a> или <a href="https://vishota.com/projects">участвовать</a>.</p>
+
+      <nav class="menu" aria-label="vishota.com">
+        <a href="https://vishota.com/">Лента</a>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/rss">RSS</a></span>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/projects">Проекты</a></span>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/articles">Статьи</a></span>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/people">Люди</a></span>
+      </nav>
+    </div>
+
+    <footer class="window-foot">
+      <nav class="menu lang" aria-label="Язык">
+        <a href="?lang=ru" hreflang="ru" aria-current="true">RU</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="?lang=en" hreflang="en">EN</a>
+      </nav>
+      <a class="btn" href="https://vishota.com/">Перейти</a>
+    </footer>
+  </template>
+
+  <script>
+    (() => {
+      const html = document.documentElement;
+      // an explicit ?lang=… link wins, then the language picked on an earlier visit, then the browser language
+      let lang = new URLSearchParams(location.search).get('lang');
+      if (lang !== 'ru' && lang !== 'en') {
+        try { lang = localStorage.getItem('lang'); } catch (e) { lang = null; }
+      }
+      if (lang !== 'ru' && lang !== 'en') lang = /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+
+      if (lang === 'ru') {
+        const ru = document.getElementById('ru');
+        document.querySelector('.window').replaceChildren(ru.content.cloneNode(true));
+        html.lang = 'ru';
+        document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach((meta) => {
+          meta.content = ru.dataset.description;
+        });
+      }
+
+      // remember the picked language for the next visit
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest?.('.lang a');
+        if (link) {
+          try { localStorage.setItem('lang', link.hreflang); } catch (err) {}
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
