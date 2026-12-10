@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vishota.com — The Living Internet Stronghold</title>
+  <meta name="description" content="vishota.com — The Living Internet Stronghold.">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://vishota.com/favicon-32x32.png">
+  <link rel="preload" href="fonts/fixedsys-excelsior.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Fonts, colors and metrics are the ones used on vishota.com */
+    @font-face {
+      font-family: "Fixedsys Excelsior";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("fonts/fixedsys-excelsior.woff2") format("woff2");
+    }
+
+    :root {
+      --bg: #fff;
+      --text: #000;
+      --accent: #c2410c;
+      --selected: #a740001a;
+      --radius: 2px;
+      --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+      --font-terminal: "Fixedsys Excelsior", "Courier New", monospace;
+      --font-content: Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box }
+
+    html {
+      background: var(--bg);
+      color-scheme: light;
+      scrollbar-width: thin;
+      scrollbar-color: var(--text) var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 10px;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      font: 400 16px/1.5 var(--font-content);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover { background: var(--selected) }
+
+    :focus-visible { box-shadow: var(--focus-ring); outline: none }
+
+    ::selection { color: var(--text); background: #ff620059 }
+
+    .window {
+      width: min(480px, 100%);
+      border: 2px solid var(--text);
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+
+    .window-head,
+    .window-foot {
+      display: flex;
+      padding: 20px 24px;
+    }
+
+    .window-head {
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--text);
+    }
+
+    .window-foot {
+      justify-content: flex-end;
+      padding: 14px 24px;
+      border-top: 2px solid var(--text);
+    }
+
+    .window-body { padding: 20px 24px }
+
+    .window-body p { margin: 0 }
+
+    .window-body p + p { margin-top: 10px }
+
+    .brand {
+      margin: 0;
+      color: var(--text);
+      font: 400 28px/1 var(--font-terminal);
+    }
+
+    .brand a {
+      display: flex;
+      align-items: center;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand a:hover { background: none }
+
+    .arrow {
+      margin-right: 20px;
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .name { display: block }
+
+    .name small {
+      display: block;
+      margin-top: 8px;
+      font: 400 14px/1.3 var(--font-terminal);
+    }
+
+    /* the "fresh / most viewed / ..." line from the vishota.com home page */
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      row-gap: 6px;
+      margin-top: 30px;
+      color: var(--text);
+      font: 400 15px/1.2 var(--font-terminal);
+      letter-spacing: .02em;
+    }
+
+    .menu a {
+      position: relative;
+      display: inline-block;
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .12s;
+    }
+
+    /* bigger hit area, as on vishota.com */
+    .menu a::after { content: ""; position: absolute; inset: -5px 0 }
+
+    .menu a:hover { background: none; transform: scale(1.04) }
+    .menu a:active { transform: scale(.98) }
+
+    .menu .sep { margin: 0 8px }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #fff;
+      font: 400 16px/1 var(--font-content);
+      text-decoration: none;
+      transition: transform .12s;
+    }
+
+    .btn:hover { background: var(--accent); transform: scale(1.04) }
+    .btn:active { transform: scale(.98) }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .menu a { transition-duration: .01ms }
+    }
+  </style>
+</head>
+<body>
+  <main class="window">
+    <header class="window-head">
+      <h1 class="brand">
+        <a href="https://vishota.com/">
+          <span class="arrow" aria-hidden="true">&gt;</span>
+          <span class="name">vishota.com<small>The Living Internet Stronghold</small></span>
+        </a>
+      </h1>
+    </header>
+
+    <div class="window-body">
+      <p>More and more of what looks like people talking to you online <a href="https://en.wikipedia.org/wiki/Dead_Internet_theory">is actually AI</a>: it writes comments and simulates discussions on an enormous scale. I see it as harmful for the individual, and this platform will be the place where you are safe from it.</p>
+      <p>There is no recommendations feed here.</p>
+      <p>There is more than about just programming, it's about any interesting project. You can read about our key values <a href="https://vishota.com/posts/about-vishota-com-the-most-important-post-is-here-10b570b8">here</a>.</p>
+      <p>Feel free to <a href="https://vishota.com/">just read</a> or <a href="https://vishota.com/projects">participate</a>.</p>
+
+      <!-- each slash is kept in the same box as the link after it, so a line never ends with a lone slash -->
+      <nav class="menu" aria-label="vishota.com">
+        <a href="https://vishota.com/">Feed</a>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/rss">RSS</a></span>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/projects">Projects</a></span>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/articles">Articles</a></span>
+        <span><span class="sep" aria-hidden="true">/</span><a href="https://vishota.com/people">People</a></span>
+      </nav>
+    </div>
+
+    <footer class="window-foot">
+      <a class="btn" href="https://vishota.com/">go to vishota.com</a>
+    </footer>
+  </main>
+</body>
+</html>
